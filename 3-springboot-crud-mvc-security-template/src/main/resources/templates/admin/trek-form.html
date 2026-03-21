@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+    <title th:text="${trek.id == null ? 'Add New Trek' : 'Edit Trek'}">Trek Form</title>
+</head>
+<body>
+    <h1 layout:fragment="admin-title" th:text="${trek.id == null ? 'Add New Trek' : 'Edit Trek: ' + trek.name}">Trek Form</h1>
+    
+    <section layout:fragment="content">
+        <div class="admin-form">
+            <form th:action="@{/admin/treks/save}" th:object="${trek}" method="post">
+                <input type="hidden" th:field="*{id}">
+                
+                <div class="form-group">
+                    <label for="name" class="form-label">Trek Name</label>
+                    <input type="text" id="name" th:field="*{name}" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" id="location" th:field="*{location}" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea id="description" th:field="*{description}" class="form-control" rows="5"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="date" class="form-label">Date</label>
+                    <input type="date" id="date" th:field="*{date}" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="duration" class="form-label">Duration (days)</label>
+                    <input type="number" id="duration" th:field="*{duration}" class="form-control" min="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="difficulty" class="form-label">Difficulty</label>
+                    <select id="difficulty" th:field="*{difficulty}" class="form-control" required>
+                        <option value="">-- Select Difficulty --</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="price" class="form-label">Price ($)</label>
+                    <input type="number" id="price" th:field="*{price}" class="form-control" step="0.01" min="0" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="imageUrl" class="form-label">Image URL</label>
+                    <input type="text" id="imageUrl" th:field="*{imageUrl}" class="form-control">
+                    <small class="form-text text-muted">Enter the URL of an image or leave blank to use the default image.</small>
+                </div>
+                
+                <div class="form-actions" style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn">Save Trek</button>
+                    <a href="/admin/treks" class="btn" style="background-color: #757575;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </section>
+</body>
+</html> 

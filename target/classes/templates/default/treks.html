@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{default/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Các Tour Leo Núi</title>
+    <style>
+        .treks-header {
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('/images/mountains-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .trek-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 2rem;
+            height: 100%;
+        }
+        
+        .trek-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .trek-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .trek-body {
+            padding: 1.5rem;
+        }
+        
+        .trek-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .trek-location {
+            color: #666;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .trek-location i {
+            margin-right: 0.5rem;
+            color: #4CAF50;
+        }
+        
+        .trek-details {
+            display: flex;
+            justify-content: space-between;
+            margin: 1rem 0;
+        }
+        
+        .trek-detail-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .trek-detail-icon {
+            color: #4CAF50;
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .trek-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 1rem 0;
+        }
+        
+        .trek-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .trek-btn:hover {
+            background-color: #45a049;
+        }
+        
+        .difficulty-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .difficulty-easy {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .difficulty-medium {
+            background-color: #FFC107;
+            color: black;
+        }
+        
+        .difficulty-hard {
+            background-color: #F44336;
+            color: white;
+        }
+        
+        .filters-section {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div layout:fragment="content">
+        <div class="treks-header">
+            <h1>Khám phá các tour leo núi</h1>
+            <p class="lead">Hãy chọn một cuộc phiêu lưu phù hợp với bạn</p>
+        </div>
+        
+        <div class="container">
+            <!-- Filters Section -->
+            <div class="filters-section mb-4">
+                <form method="get" th:action="@{/treks}" class="row g-3">
+                    <div class="col-md-3">
+                        <label for="location" class="form-label">Địa điểm</label>
+                        <input type="text" class="form-control" id="location" name="location" th:value="${param.location}">
+                    </div>
+                    <div class="col-md-3">
+                        <label for="difficulty" class="form-label">Độ khó</label>
+                        <select class="form-select" id="difficulty" name="difficulty">
+                            <option value="">Tất cả</option>
+                            <option value="Dễ" th:selected="${param.difficulty == 'Dễ'}">Dễ</option>
+                            <option value="Trung bình" th:selected="${param.difficulty == 'Trung bình'}">Trung bình</option>
+                            <option value="Khó" th:selected="${param.difficulty == 'Khó'}">Khó</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="maxPrice" class="form-label">Giá tối đa</label>
+                        <input type="number" class="form-control" id="maxPrice" name="maxPrice" th:value="${param.maxPrice}">
+                    </div>
+                    <div class="col-md-3">
+                        <label for="maxDuration" class="form-label">Thời gian tối đa (ngày)</label>
+                        <input type="number" class="form-control" id="maxDuration" name="maxDuration" th:value="${param.maxDuration}">
+                    </div>
+                    <div class="col-12 mt-3 text-center">
+                        <button type="submit" class="btn btn-primary">Lọc Tour</button>
+                        <a th:href="@{/treks}" class="btn btn-outline-secondary ms-2">Xóa bộ lọc</a>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Treks Grid -->
+            <div class="row">
+                <div th:if="${#lists.isEmpty(treks)}" class="col-12 text-center mt-5 mb-5">
+                    <h3>Không tìm thấy tour phù hợp</h3>
+                    <p>Vui lòng thử lại với các tiêu chí khác</p>
+                </div>
+                
+                <div th:each="trek : ${treks}" class="col-md-4 mb-4">
+                    <div class="trek-card">
+                        <img th:if="${trek.imageUrl}" th:src="${trek.imageUrl}" alt="Trek Image" class="trek-img">
+                        <img th:unless="${trek.imageUrl}" src="/images/default-trek.jpg" alt="Trek Image" class="trek-img">
+                        
+                        <div class="trek-body">
+                            <span th:class="'difficulty-badge ' + (${trek.difficulty == 'Dễ'} ? 'difficulty-easy' : (${trek.difficulty == 'Trung bình'} ? 'difficulty-medium' : 'difficulty-hard'))" th:text="${trek.difficulty}">Độ khó</span>
+                            
+                            <h3 class="trek-title" th:text="${trek.name}">Tên Tour</h3>
+                            
+                            <div class="trek-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span th:text="${trek.location}">Địa điểm</span>
+                            </div>
+                            
+                            <p th:text="${#strings.abbreviate(trek.description, 100)}">Mô tả ngắn...</p>
+                            
+                            <div class="trek-details">
+                                <div class="trek-detail-item">
+                                    <i class="fas fa-calendar trek-detail-icon"></i>
+                                    <span th:text="${trek.duration + ' ngày'}">Thời gian</span>
+                                </div>
+                                
+                                <div class="trek-detail-item">
+                                    <i class="fas fa-users trek-detail-icon"></i>
+                                    <span th:text="${trek.maxGroupSize + ' người'}">Số người</span>
+                                </div>
+                                
+                                <div class="trek-detail-item">
+                                    <i class="fas fa-calendar-alt trek-detail-icon"></i>
+                                    <span th:text="${#temporals.format(trek.startDate, 'dd/MM/yyyy')}">Ngày bắt đầu</span>
+                                </div>
+                            </div>
+                            
+                            <div class="trek-price" th:text="${#numbers.formatDecimal(trek.price, 0, 'COMMA', 0, 'POINT') + ' VNĐ'}">Giá</div>
+                            
+                            <div class="text-center">
+                                <a th:href="@{'/treks/' + ${trek.id}}" class="trek-btn">Chi tiết</a>
+                                <a th:href="@{'/booking/' + ${trek.id}}" class="trek-btn ms-2">Đặt ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

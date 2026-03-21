@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{default/layout}">
+<head>
+    <title>Đặt vé - Hiking Club</title>
+    <style>
+        .booking-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+        
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        
+        .booking-header {
+            grid-column: 1 / -1;
+            margin-bottom: 2rem;
+        }
+        
+        .booking-title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .booking-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .trek-details {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .trek-image {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .trek-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .trek-info {
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .info-icon {
+            width: 30px;
+            height: 30px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .info-label {
+            color: #666;
+            margin-right: 0.5rem;
+        }
+        
+        .info-value {
+            font-weight: bold;
+        }
+        
+        .trek-description {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .booking-summary {
+            background-color: #f5f5f5;
+            border-radius: 10px;
+            padding: 1.5rem;
+            position: sticky;
+            top: 2rem;
+        }
+        
+        .summary-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+        
+        .summary-label {
+            color: #666;
+        }
+        
+        .summary-value {
+            font-weight: bold;
+        }
+        
+        .summary-total {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+        }
+        
+        .summary-total-label {
+            font-weight: bold;
+        }
+        
+        .summary-total-value {
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        
+        .booking-action {
+            margin-top: 1.5rem;
+        }
+        
+        .booking-button {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .booking-button:hover {
+            background-color: #45a049;
+        }
+        
+        .alert {
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        @media (max-width: 768px) {
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-summary {
+                position: static;
+                margin-top: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section layout:fragment="content">
+        <div class="booking-container">
+            <div class="booking-grid">
+                <div class="booking-header">
+                    <h1 class="booking-title">Xác nhận đặt vé</h1>
+                    <p class="booking-subtitle">Vui lòng kiểm tra thông tin chuyến đi và xác nhận để tiếp tục.</p>
+                    
+                    <div th:if="${param.success}" class="alert alert-success">
+                        <p th:text="${param.success}">Thao tác thành công!</p>
+                    </div>
+                    
+                    <div th:if="${param.error}" class="alert alert-danger">
+                        <p th:text="${param.error}">Đã xảy ra lỗi!</p>
+                    </div>
+                </div>
+                
+                <div class="trek-details">
+                    <img th:if="${trek.imageUrl != null}" th:src="${trek.imageUrl}" th:alt="${trek.name}" class="trek-image">
+                    <img th:unless="${trek.imageUrl != null}" th:src="@{/default/images/hills.png}" alt="Trek Image" class="trek-image">
+                    
+                    <h2 class="trek-name" th:text="${trek.name}">Tên chuyến đi</h2>
+                    
+                    <div class="trek-info">
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <span class="info-label">Địa điểm:</span>
+                                <span class="info-value" th:text="${trek.location}">Địa điểm</span>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div>
+                                <span class="info-label">Ngày khởi hành:</span>
+                                <span class="info-value" th:text="${#temporals.format(trek.date, 'dd/MM/yyyy')}">01/01/2025</span>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <span class="info-label">Thời gian:</span>
+                                <span class="info-value" th:text="${trek.duration + ' ngày'}">3 ngày</span>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-hiking"></i>
+                            </div>
+                            <div>
+                                <span class="info-label">Độ khó:</span>
+                                <span class="info-value" th:text="${trek.difficulty}">Trung bình</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="trek-description" th:text="${trek.description}">
+                        Mô tả chuyến đi...
+                    </div>
+                </div>
+                
+                <div class="booking-summary">
+                    <h3 class="summary-title">Thông tin đặt vé</h3>
+                    
+                    <div class="summary-item">
+                        <span class="summary-label">Chuyến đi:</span>
+                        <span class="summary-value" th:text="${trek.name}">Tên chuyến đi</span>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span class="summary-label">Người đặt:</span>
+                        <span class="summary-value" th:text="${user.fullName != null ? user.fullName : user.username}">Tên người dùng</span>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span class="summary-label">Email:</span>
+                        <span class="summary-value" th:text="${user.email != null ? user.email : 'Chưa cập nhật'}">Email</span>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span class="summary-label">Ngày khởi hành:</span>
+                        <span class="summary-value" th:text="${#temporals.format(trek.date, 'dd/MM/yyyy')}">01/01/2025</span>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span class="summary-label">Thời gian:</span>
+                        <span class="summary-value" th:text="${trek.duration + ' ngày'}">3 ngày</span>
+                    </div>
+                    
+                    <div class="summary-total">
+                        <span class="summary-total-label">Tổng cộng:</span>
+                        <span class="summary-total-value" th:text="${#numbers.formatDecimal(trek.price, 0, 'COMMA', 0, 'POINT') + ' VND'}">1,500,000 VND</span>
+                    </div>
+                    
+                    <div class="booking-action">
+                        <form th:action="@{/booking/create}" method="post">
+                            <input type="hidden" name="trekId" th:value="${trek.id}" />
+                            <button type="submit" class="booking-button">Tiếp tục thanh toán</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html> 

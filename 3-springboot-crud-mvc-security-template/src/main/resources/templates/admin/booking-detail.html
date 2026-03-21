@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+    <title>Chi tiết đặt vé - Admin</title>
+    <style>
+        .booking-detail-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .booking-info-box {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .booking-action-box {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 2rem;
+        }
+        
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .booking-id {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        
+        .booking-status {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .status-pending {
+            background-color: #fff3e0;
+            color: #ef6c00;
+        }
+        
+        .status-completed {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .status-cancelled {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+        
+        .section-title {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .info-row {
+            display: flex;
+            margin-bottom: 1rem;
+        }
+        
+        .info-label {
+            width: 150px;
+            color: #666;
+        }
+        
+        .info-value {
+            flex: 1;
+            font-weight: bold;
+        }
+        
+        .trek-box {
+            background-color: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .trek-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .trek-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+        
+        .trek-detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .trek-detail-label {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .trek-detail-value {
+            font-weight: bold;
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .action-btn {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .btn-complete {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .btn-cancel {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .btn-pending {
+            background-color: #ff9800;
+            color: white;
+        }
+        
+        .btn-delete {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .payment-info {
+            background-color: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+        
+        .transaction-id {
+            font-family: monospace;
+            background-color: #eee;
+            padding: 0.5rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+        
+        @media (max-width: 768px) {
+            .booking-detail-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div layout:fragment="content">
+        <div class="admin-header">
+            <h1>Chi tiết đặt vé</h1>
+            <a th:href="@{/admin/bookings}" class="btn btn-secondary">Quay lại</a>
+        </div>
+        
+        <div th:if="${success}" class="alert alert-success" style="padding: 1rem; margin-bottom: 1rem; border-radius: 4px; background-color: #dff0d8; color: #3c763d;">
+            <span th:text="${success}">Thành công</span>
+        </div>
+        
+        <div th:if="${error}" class="alert alert-danger" style="padding: 1rem; margin-bottom: 1rem; border-radius: 4px; background-color: #f2dede; color: #a94442;">
+            <span th:text="${error}">Lỗi</span>
+        </div>
+        
+        <div class="booking-detail-container">
+            <div class="booking-info-box">
+                <div class="booking-header">
+                    <div class="booking-id" th:text="${'Mã đặt vé: #' + booking.id}">Mã đặt vé: #123</div>
+                    <div class="booking-status" 
+                         th:classappend="${
+                             booking.paymentStatus == 'PENDING' ? 'status-pending' : 
+                             booking.paymentStatus == 'COMPLETED' ? 'status-completed' : 
+                             'status-cancelled'
+                         }"
+                         th:text="${booking.paymentStatus}">
+                        Status
+                    </div>
+                </div>
+                
+                <h2 class="section-title">Thông tin người dùng</h2>
+                <div class="info-row">
+                    <div class="info-label">Tài khoản:</div>
+                    <div class="info-value" th:text="${booking.user.username}">username</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Họ tên:</div>
+                    <div class="info-value" th:text="${booking.user.fullName}">Nguyễn Văn A</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Email:</div>
+                    <div class="info-value" th:text="${booking.user.email}">email@example.com</div>
+                </div>
+                
+                <h2 class="section-title">Thông tin chuyến đi</h2>
+                <div class="trek-box">
+                    <div class="trek-name" th:text="${booking.trek.name}">Tên chuyến đi</div>
+                    <div class="trek-details">
+                        <div class="trek-detail-item">
+                            <span class="trek-detail-label">Địa điểm</span>
+                            <span class="trek-detail-value" th:text="${booking.trek.location}">Địa điểm</span>
+                        </div>
+                        <div class="trek-detail-item">
+                            <span class="trek-detail-label">Ngày khởi hành</span>
+                            <span class="trek-detail-value" th:text="${#temporals.format(booking.trek.date, 'dd/MM/yyyy')}">01/01/2025</span>
+                        </div>
+                        <div class="trek-detail-item">
+                            <span class="trek-detail-label">Thời gian</span>
+                            <span class="trek-detail-value" th:text="${booking.trek.duration + ' ngày'}">3 ngày</span>
+                        </div>
+                        <div class="trek-detail-item">
+                            <span class="trek-detail-label">Độ khó</span>
+                            <span class="trek-detail-value" th:text="${booking.trek.difficulty}">Trung bình</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2 class="section-title">Thông tin đặt vé</h2>
+                <div class="info-row">
+                    <div class="info-label">Ngày đặt:</div>
+                    <div class="info-value" th:text="${#temporals.format(booking.bookingDate, 'dd/MM/yyyy HH:mm:ss')}">01/01/2025 12:00:00</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Số tiền:</div>
+                    <div class="info-value" style="color: #4CAF50;" th:text="${#numbers.formatDecimal(booking.amount, 0, 'COMMA', 0, 'POINT') + ' VND'}">1,500,000 VND</div>
+                </div>
+                <div class="info-row" th:if="${booking.notes != null && !booking.notes.isEmpty()}">
+                    <div class="info-label">Ghi chú:</div>
+                    <div class="info-value" th:text="${booking.notes}">Ghi chú</div>
+                </div>
+                
+                <div class="payment-info" th:if="${booking.paymentStatus == 'COMPLETED'}">
+                    <h2 class="section-title">Thông tin thanh toán</h2>
+                    <div class="info-row">
+                        <div class="info-label">Ngày thanh toán:</div>
+                        <div class="info-value" th:text="${#temporals.format(booking.paymentDate, 'dd/MM/yyyy HH:mm:ss')}">01/01/2025 12:05:00</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Mã giao dịch:</div>
+                        <div class="info-value">
+                            <div class="transaction-id" th:text="${booking.transactionId}">abcdef-123456-xyz</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="booking-action-box">
+                <h2 class="section-title">Thao tác</h2>
+                
+                <form th:if="${booking.paymentStatus != 'COMPLETED'}" 
+                      th:action="@{/admin/bookings/update-status}" 
+                      method="post" 
+                      style="margin-bottom: 1rem;">
+                    <input type="hidden" name="bookingId" th:value="${booking.id}" />
+                    <input type="hidden" name="status" value="COMPLETED" />
+                    <button type="submit" class="action-btn btn-complete">Xác nhận thanh toán</button>
+                </form>
+                
+                <form th:if="${booking.paymentStatus != 'CANCELLED'}" 
+                      th:action="@{/admin/bookings/update-status}" 
+                      method="post"
+                      style="margin-bottom: 1rem;">
+                    <input type="hidden" name="bookingId" th:value="${booking.id}" />
+                    <input type="hidden" name="status" value="CANCELLED" />
+                    <button type="submit" class="action-btn btn-cancel">Hủy đặt vé</button>
+                </form>
+                
+                <form th:if="${booking.paymentStatus != 'PENDING'}" 
+                      th:action="@{/admin/bookings/update-status}" 
+                      method="post"
+                      style="margin-bottom: 1rem;">
+                    <input type="hidden" name="bookingId" th:value="${booking.id}" />
+                    <input type="hidden" name="status" value="PENDING" />
+                    <button type="submit" class="action-btn btn-pending">Đặt thành chờ thanh toán</button>
+                </form>
+                
+                <a th:href="@{/admin/bookings/delete/{id}(id=${booking.id})}" 
+                   class="action-btn btn-delete" 
+                   onclick="return confirm('Bạn có chắc chắn muốn xóa đơn đặt vé này?');">
+                    Xóa đơn đặt vé
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

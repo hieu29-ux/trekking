@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{default/layout}">
+<head>
+    <title>Thanh toán - Hiking Club</title>
+    <style>
+        .payment-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+        
+        .payment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .payment-header {
+            margin-bottom: 2rem;
+            grid-column: 1 / -1;
+        }
+        
+        .payment-title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .payment-subtitle {
+            color: #666;
+        }
+        
+        .payment-details {
+            background-color: #f5f5f5;
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+        
+        .payment-details-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .payment-detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+        
+        .payment-detail-label {
+            color: #666;
+        }
+        
+        .payment-detail-value {
+            font-weight: bold;
+        }
+        
+        .total-section {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #ddd;
+        }
+        
+        .payment-form {
+            background-color: #fff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .form-title {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .payment-button {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .payment-button:hover {
+            background-color: #45a049;
+        }
+        
+        .alert {
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+        }
+        
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        @media (max-width: 768px) {
+            .payment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section layout:fragment="content">
+        <div class="payment-container">
+            <div class="payment-grid">
+                <div class="payment-header">
+                    <h1 class="payment-title">Thanh toán</h1>
+                    <p class="payment-subtitle">Vui lòng hoàn tất thanh toán để xác nhận đặt vé</p>
+                    
+                    <div th:if="${param.error}" class="alert alert-danger">
+                        <p th:text="${param.error}">Thông báo lỗi</p>
+                    </div>
+                </div>
+                
+                <div class="payment-details">
+                    <h2 class="payment-details-title">Thông tin đặt vé</h2>
+                    
+                    <div class="payment-detail-item">
+                        <span class="payment-detail-label">Chuyến đi:</span>
+                        <span class="payment-detail-value" th:text="${trek.name}">Tên chuyến đi</span>
+                    </div>
+                    
+                    <div class="payment-detail-item">
+                        <span class="payment-detail-label">Địa điểm:</span>
+                        <span class="payment-detail-value" th:text="${trek.location}">Địa điểm</span>
+                    </div>
+                    
+                    <div class="payment-detail-item">
+                        <span class="payment-detail-label">Ngày khởi hành:</span>
+                        <span class="payment-detail-value" th:text="${#temporals.format(trek.date, 'dd/MM/yyyy')}">01/01/2025</span>
+                    </div>
+                    
+                    <div class="payment-detail-item">
+                        <span class="payment-detail-label">Thời gian:</span>
+                        <span class="payment-detail-value" th:text="${trek.duration + ' ngày'}">3 ngày</span>
+                    </div>
+                    
+                    <div class="payment-detail-item">
+                        <span class="payment-detail-label">Mã đặt vé:</span>
+                        <span class="payment-detail-value" th:text="${'#' + booking.id}">Mã đặt vé</span>
+                    </div>
+                    
+                    <div class="payment-detail-item">
+                        <span class="payment-detail-label">Ngày đặt:</span>
+                        <span class="payment-detail-value" th:text="${#temporals.format(booking.bookingDate, 'dd/MM/yyyy HH:mm')}">01/01/2025 12:00</span>
+                    </div>
+                    
+                    <div class="total-section">
+                        <div class="payment-detail-item">
+                            <span class="payment-detail-label">Tổng cộng:</span>
+                            <span class="payment-detail-value" style="color: #4CAF50; font-size: 1.2rem;"
+                                  th:text="${#numbers.formatDecimal(booking.amount, 0, 'COMMA', 0, 'POINT') + ' VND'}">
+                                1,500,000 VND
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="payment-form">
+                    <h2 class="form-title">Thông tin thanh toán</h2>
+                    
+                    <form th:action="@{/booking/payment/process}" method="post">
+                        <input type="hidden" name="bookingId" th:value="${booking.id}" />
+                        
+                        <div class="form-group">
+                            <label for="cardName" class="form-label">Tên chủ thẻ</label>
+                            <input type="text" id="cardName" name="cardName" class="form-control" placeholder="VD: NGUYEN VAN A" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cardNumber" class="form-label">Số thẻ</label>
+                            <input type="text" id="cardNumber" name="cardNumber" class="form-control" placeholder="VD: 4111 1111 1111 1111" required>
+                        </div>
+                        
+                        <div class="card-grid">
+                            <div class="form-group">
+                                <label for="expiryDate" class="form-label">Ngày hết hạn</label>
+                                <input type="text" id="expiryDate" name="expiryDate" class="form-control" placeholder="MM/YY" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="cvv" class="form-label">Mã CVV</label>
+                                <input type="text" id="cvv" name="cvv" class="form-control" placeholder="123" required>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="payment-button">Thanh toán ngay</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html> 

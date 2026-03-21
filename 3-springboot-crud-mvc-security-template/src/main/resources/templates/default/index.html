@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{default/layout}">
+<head>
+    <title>Hiking Club - Get Out in Nature</title>
+</head>
+<body>
+    <section layout:fragment="content">
+        <div class="hero">
+            <img class="butterfly butterfly-1" th:src="@{/default/images/butterfly.png}" alt="Butterfly">
+            <img class="butterfly butterfly-2" th:src="@{/default/images/butterfly_2.png}" alt="Butterfly">
+            <img class="butterfly butterfly-3" th:src="@{/default/images/butterfly_3.png}" alt="Butterfly">
+            
+            <div class="hero-content">
+                <div class="hero-slogan-container">
+                    <h2 class="hero-slogan">I WANT</h2>
+                    <h2 class="hero-slogan">TO GO</h2>
+                    <h2 class="hero-slogan">HIKING</h2>
+                </div>
+                
+                <div class="hero-title-container">
+                    <h1 class="hero-title">GET</h1>
+                    <h1 class="hero-title">OUT</h1>
+                    <h1 class="hero-title">NOW</h1>
+                    
+                    <div class="cta-button">
+                        <a th:href="@{/upcoming-treks}" class="btn">GET STARTED</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <img th:src="@{/default/images/image.png}" alt="Hiker in nature">
+            </div>
+        </div>
+        
+        <div class="promo-banner">
+            <img class="mountain-icon" th:src="@{/default/images/hills_icon.png}" alt="Mountain Icon">
+            <div class="promo-text">
+                JOIN US FOR THE WEEKEND TO CLIMB<br>
+                THE HIGHEST PEAK IN ENGLAND
+            </div>
+        </div>
+        
+        <!-- Ẩn phần features hiện tại -->
+        <div class="features-container" style="display: none;">
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <img th:src="@{/default/images/hills_icon.png}" alt="Hiking Icon">
+                    </div>
+                    <h3 class="feature-title">Expert Guides</h3>
+                    <p>Our experienced hiking guides will lead you safely through the most beautiful trails.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <img th:src="@{/default/images/hills_icon.png}" alt="Mountain Icon">
+                    </div>
+                    <h3 class="feature-title">Stunning Locations</h3>
+                    <p>Discover breathtaking views and hidden gems across the country's most beautiful landscapes.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <img th:src="@{/default/images/hills_icon.png}" alt="Backpack Icon">
+                    </div>
+                    <h3 class="feature-title">All Levels Welcome</h3>
+                    <p>From beginners to experienced hikers, we have treks suited for every skill level.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html> 

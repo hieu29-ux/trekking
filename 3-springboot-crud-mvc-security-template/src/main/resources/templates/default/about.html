@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{default/layout}">
+<head>
+    <title>About Us - Hiking Club</title>
+</head>
+<body>
+    <section layout:fragment="content">
+        <div class="page-header" style="padding: 4rem 2rem 2rem; background-color: #f5f5f5; text-align: center;">
+            <h1>About Hiking Club</h1>
+            <p>Learn more about our passion for hiking and outdoor adventures</p>
+        </div>
+        
+        <div class="about-content" style="padding: 3rem 2rem; max-width: 1200px; margin: 0 auto;">
+            <div class="about-section" style="margin-bottom: 3rem; display: flex; gap: 2rem; align-items: center;">
+                <div style="flex: 1;">
+                    <h2>Our Story</h2>
+                    <p>Hiking Club được thành lập vào năm 2015 bởi một nhóm những người đam mê đi bộ đường dài muốn chia sẻ tình yêu của họ dành cho hoạt động ngoài trời với những người khác. Những gì bắt đầu như những chuyến đi cuối tuần với bạn bè đã phát triển thành một cộng đồng những người tìm kiếm cuộc phiêu lưu từ mọi tầng lớp xã hội.</p>
+                    <p>Sứ mệnh của chúng tôi là kết nối mọi người với thiên nhiên, thúc đẩy bảo tồn môi trường và tạo ra những trải nghiệm khó quên tại những cảnh quan đẹp nhất thế giới.</p>
+                </div>
+                <div style="flex: 1;">
+                    <img th:src="@{/default/images/hills.png}" alt="Hiking Group" style="width: 100%; border-radius: 8px;">
+                </div>
+            </div>
+            
+            <div class="about-section" style="margin-bottom: 3rem; display: flex; flex-direction: row-reverse; gap: 2rem; align-items: center;">
+                <div style="flex: 1;">
+                    <h2>What We Do</h2>
+                    <p>Chúng tôi tổ chức các chuyến đi bộ đường dài với nhiều mức độ khó khác nhau, từ những chuyến đi bộ dễ dàng phù hợp với người mới bắt đầu và gia đình đến những chuyến đi bộ đầy thử thách dành cho người đi bộ đường dài có kinh nghiệm. Mỗi chuyến đi đều được lên kế hoạch cẩn thận để đảm bảo an toàn, thú vị và những kỷ niệm khó quên.</p>
+                    <p>Những hướng dẫn viên giàu kinh nghiệm của chúng tôi được cấp chứng chỉ sơ cứu trong vùng hoang dã và có hiểu biết sâu sắc về những con đường mòn và khu vực chúng tôi khám phá. Họ đam mê chia sẻ chuyên môn của mình và đảm bảo rằng mọi người đi bộ đường dài đều có trải nghiệm tốt nhất có thể.</p>
+                </div>
+                <div style="flex: 1;">
+                    <img th:src="@{/default/images/image.png}" alt="Hiking Guide" style="width: 100%; border-radius: 8px;">
+                </div>
+            </div>
+            
+            <div class="about-section" style="margin-bottom: 3rem;">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Our Values</h2>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                    <div class="value-card" style="background-color: #f5f5f5; padding: 2rem; border-radius: 8px; text-align: center;">
+                        <div style="margin-bottom: 1rem;">
+                            <img th:src="@{/default/images/hills_icon.png}" alt="Adventure Icon" style="height: 60px;">
+                        </div>
+                        <h3>Adventure</h3>
+                        <p>Chúng tôi tin vào việc vượt qua ranh giới và khám phá những chân trời mới. Mỗi chuyến đi là một cơ hội để khám phá và phát triển.</p>
+                    </div>
+                    
+                    <div class="value-card" style="background-color: #f5f5f5; padding: 2rem; border-radius: 8px; text-align: center;">
+                        <div style="margin-bottom: 1rem;">
+                            <img th:src="@{/default/images/hills_icon.png}" alt="Community Icon" style="height: 60px;">
+                        </div>
+                        <h3>Community</h3>
+                        <p>
+                            Chúng tôi nuôi dưỡng một cộng đồng hỗ trợ, nơi tình bạn được hình thành, kinh nghiệm được chia sẻ và không ai bị bỏ lại phía sau.</p>
+                    </div>
+                    
+                    <div class="value-card" style="background-color: #f5f5f5; padding: 2rem; border-radius: 8px; text-align: center;">
+                        <div style="margin-bottom: 1rem;">
+                            <img th:src="@{/default/images/hills_icon.png}" alt="Sustainability Icon" style="height: 60px;">
+                        </div>
+                        <h3>Sustainability</h3>
+                        <p>Chúng tôi cam kết bảo tồn môi trường tự nhiên mà chúng tôi khám phá thông qua các hoạt động có trách nhiệm và các nỗ lực bảo tồn.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-section" style="text-align: center;">
+                <h2>Join Our Next Adventure</h2>
+                <p>Cho dù bạn là người đi bộ đường dài dày dạn kinh nghiệm hay mới bắt đầu, chúng tôi đều có chuyến đi bộ đường dài hoàn hảo dành cho bạn. Hãy tham gia cùng chúng tôi và khám phá vẻ đẹp của thiên nhiên từng bước một.</p>
+                <a href="/upcoming-treks" class="btn" style="margin-top: 1rem;">Explore Upcoming Treks</a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

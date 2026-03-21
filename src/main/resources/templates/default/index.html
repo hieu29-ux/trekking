@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{default/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang chủ</title>
+</head>
+<body>
+    <div layout:fragment="content">
+        <!-- Hero Section -->
+        <div class="hero-section" style="background-image: url('/images/hiking-background.jpg'); background-size: cover; background-position: center; height: 500px; display: flex; align-items: center; justify-content: center; text-align: center;">
+            <div class="hero-content" style="background-color: rgba(0,0,0,0.5); padding: 2rem; border-radius: 10px; color: white; max-width: 600px;">
+                <h2 class="hero-slogan" style="font-size: 1.5rem; margin-bottom: 0.5rem;">Khám phá thiên nhiên cùng chúng tôi</h2>
+                <h1 class="hero-title" style="font-size: 3rem; margin-bottom: 1.5rem;">Hãy đi leo núi!</h1>
+                <a href="#" class="hero-cta" style="display: inline-block; background-color: #4CAF50; color: white; padding: 1rem 2rem; text-decoration: none; border-radius: 5px; font-weight: bold; text-transform: uppercase;">Bắt đầu ngay</a>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section" style="padding: 3rem 1rem; text-align: center; max-width: 1200px; margin: 0 auto;">
+            <h2 style="margin-bottom: 2rem;">Đặc điểm nổi bật của Câu lạc bộ Leo núi</h2>
+            
+            <div class="features-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div class="feature-card" style="border: 1px solid #ddd; padding: 1.5rem; border-radius: 8px; transition: transform 0.3s ease;">
+                    <img src="/images/guides.jpg" alt="Expert Guides" style="max-width: 100%; height: 200px; object-fit: cover; border-radius: 5px; margin-bottom: 1rem;">
+                    <h3>Hướng dẫn viên chuyên nghiệp</h3>
+                    <p>Đội ngũ hướng dẫn viên có nhiều kinh nghiệm và được đào tạo chuyên sâu, đảm bảo an toàn cho mọi cuộc phiêu lưu.</p>
+                </div>
+                
+                <div class="feature-card" style="border: 1px solid #ddd; padding: 1.5rem; border-radius: 8px; transition: transform 0.3s ease;">
+                    <img src="/images/locations.jpg" alt="Stunning Locations" style="max-width: 100%; height: 200px; object-fit: cover; border-radius: 5px; margin-bottom: 1rem;">
+                    <h3>Địa điểm tuyệt đẹp</h3>
+                    <p>Khám phá những cung đường leo núi đẹp nhất và những ngọn núi hùng vĩ trên khắp Việt Nam và quốc tế.</p>
+                </div>
+                
+                <div class="feature-card" style="border: 1px solid #ddd; padding: 1.5rem; border-radius: 8px; transition: transform 0.3s ease;">
+                    <img src="/images/all-levels.jpg" alt="All Levels Welcome" style="max-width: 100%; height: 200px; object-fit: cover; border-radius: 5px; margin-bottom: 1rem;">
+                    <h3>Phù hợp mọi trình độ</h3>
+                    <p>Từ người mới bắt đầu đến những người có kinh nghiệm, chúng tôi có các tuyến đường phù hợp với mọi trình độ.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

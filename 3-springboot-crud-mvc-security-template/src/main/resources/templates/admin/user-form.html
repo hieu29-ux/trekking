@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+    <title th:text="${isNewUser ? 'Thêm người dùng mới' : 'Cập nhật người dùng'}">Form người dùng</title>
+    <style>
+        .user-form {
+            max-width: 600px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-text {
+            display: block;
+            margin-top: 0.25rem;
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            background-color: white;
+        }
+        
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .form-check-input {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: #757575;
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <h1 layout:fragment="admin-title" th:text="${isNewUser ? 'Thêm người dùng mới' : 'Cập nhật người dùng: ' + user.username}">Form người dùng</h1>
+    
+    <section layout:fragment="content">
+        <div class="admin-form">
+            <form th:action="@{/admin/users/save}" th:object="${user}" method="post">
+                <input type="hidden" th:field="*{id}">
+                
+                <div class="form-group">
+                    <label for="username" class="form-label">Tên đăng nhập</label>
+                    <input type="text" id="username" th:field="*{username}" class="form-control" 
+                           th:readonly="${!isNewUser}" required>
+                    <small class="form-text text-muted" th:if="${!isNewUser}">Không thể thay đổi tên đăng nhập.</small>
+                </div>
+                
+                <div class="form-group" th:if="${isNewUser}">
+                    <label for="password" class="form-label">Mật khẩu</label>
+                    <input type="password" id="password" th:field="*{password}" class="form-control" 
+                           th:required="${isNewUser}">
+                </div>
+                
+                <div class="form-group">
+                    <label for="fullName" class="form-label">Họ tên</label>
+                    <input type="text" id="fullName" th:field="*{fullName}" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" th:field="*{email}" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="role" class="form-label">Vai trò</label>
+                    <select id="role" th:field="*{role}" class="form-control" required>
+                        <option value="">-- Chọn vai trò --</option>
+                        <option value="ROLE_USER">Người dùng</option>
+                        <option value="ROLE_ADMIN">Quản trị viên</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="enabled" class="form-label">Trạng thái</label>
+                    <select id="enabled" th:field="*{enabled}" class="form-control" required>
+                        <option value="true">Hoạt động</option>
+                        <option value="false">Khóa</option>
+                    </select>
+                </div>
+                
+                <div class="form-actions" style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn">Lưu người dùng</button>
+                    <a href="/admin/users" class="btn" style="background-color: #757575;">Hủy bỏ</a>
+                </div>
+            </form>
+        </div>
+    </section>
+</body>
+</html> 

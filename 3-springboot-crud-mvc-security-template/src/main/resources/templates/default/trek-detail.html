@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{default/layout}">
+<head>
+    <title th:text="${trek.name + ' - Hiking Club'}">Trek Detail - Hiking Club</title>
+    <style>
+        .trek-header {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+        }
+        
+        .trek-header-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+        }
+        
+        .trek-header-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            color: white;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0));
+        }
+        
+        .trek-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .trek-location {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .trek-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+        
+        .trek-description {
+            line-height: 1.8;
+        }
+        
+        .trek-description p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .trek-info-card {
+            background-color: #f5f5f5;
+            border-radius: 10px;
+            padding: 2rem;
+            position: sticky;
+            top: 2rem;
+        }
+        
+        .trek-info-item {
+            margin-bottom: 1.5rem;
+        }
+        
+        .trek-info-label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+        
+        .trek-info-value {
+            font-size: 1.1rem;
+        }
+        
+        .trek-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 1.5rem 0;
+        }
+        
+        .trek-action {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .trek-action:hover {
+            background-color: #45a049;
+        }
+        
+        .trek-difficulty {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .trek-difficulty.easy {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .trek-difficulty.medium {
+            background-color: #fff3e0;
+            color: #ef6c00;
+        }
+        
+        .trek-difficulty.hard {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+        
+        @media (max-width: 768px) {
+            .trek-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .trek-header {
+                height: 300px;
+            }
+            
+            .trek-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section layout:fragment="content">
+        <div class="trek-container" th:if="${trek != null}">
+            <div class="trek-header">
+                <img th:if="${trek.imageUrl != null}" th:src="@{${trek.imageUrl}}" alt="Trek Image" class="trek-header-image">
+                <img th:unless="${trek.imageUrl != null}" th:src="@{/default/images/hills.png}" alt="Trek Image" class="trek-header-image">
+                <div class="trek-header-content">
+                    <h1 class="trek-title" th:text="${trek.name}">Trek Name</h1>
+                    <div class="trek-location" th:text="${trek.location}">Trek Location</div>
+                    <div class="trek-difficulty" 
+                         th:classappend="${
+                            trek.difficulty == 'Easy' ? 'easy' : 
+                            trek.difficulty == 'Medium' ? 'medium' : 
+                            'hard'
+                         }"
+                         th:text="${trek.difficulty}">
+                        Difficulty Level
+                    </div>
+                </div>
+            </div>
+            
+            <div class="trek-content">
+                <div class="trek-description">
+                    <h2>Mô tả</h2>
+                    <p th:text="${trek.description}">Trek description goes here...</p>
+                    
+                    <h2>Hành trình</h2>
+                    <p>Thông tin chi tiết về hành trình sẽ được cung cấp sau khi bạn đăng ký. Vui lòng liên hệ với chúng tôi để biết thêm thông tin.</p>
+                    
+                    <h2>Bao gồm</h2>
+                    <ul>
+                        <li>Hướng dẫn viên chuyên nghiệp</li>
+                        <li>Các bữa ăn (nếu có)</li>
+                        <li>Thiết bị cần thiết cho chuyến đi</li>
+                        <li>Vận chuyển từ điểm tập trung</li>
+                        <li>Bảo hiểm</li>
+                    </ul>
+                </div>
+                
+                <div class="trek-sidebar">
+                    <div class="trek-info-card">
+                        <div class="trek-info-item">
+                            <div class="trek-info-label">Ngày khởi hành</div>
+                            <div class="trek-info-value" th:text="${#temporals.format(trek.date, 'dd MMMM yyyy')}">01 January 2025</div>
+                        </div>
+                        
+                        <div class="trek-info-item">
+                            <div class="trek-info-label">Thời gian</div>
+                            <div class="trek-info-value" th:text="${trek.duration + ' ngày'}">3 ngày</div>
+                        </div>
+                        
+                        <div class="trek-info-item">
+                            <div class="trek-info-label">Độ khó</div>
+                            <div class="trek-info-value" th:text="${trek.difficulty}">Trung bình</div>
+                        </div>
+                        
+                        <div class="trek-info-item">
+                            <div class="trek-info-label">Địa điểm</div>
+                            <div class="trek-info-value" th:text="${trek.location}">Địa điểm</div>
+                        </div>
+                        
+                        <div class="trek-price" th:text="${#numbers.formatDecimal(trek.price, 0, 'COMMA', 0, 'POINT') + ' VND'}">0 VND</div>
+                        
+                        <a th:href="@{/booking/trek/{id}(id=${trek.id})}" class="trek-action">Đăng ký ngay</a>
+                        
+                        <div th:if="${param.success}" class="alert alert-success" style="margin-top: 1rem; padding: 0.75rem; background-color: #d4edda; color: #155724; border-radius: 4px;">
+                            <span th:text="${param.success}">Đăng ký thành công!</span>
+                        </div>
+                        
+                        <div th:if="${param.error}" class="alert alert-danger" style="margin-top: 1rem; padding: 0.75rem; background-color: #f8d7da; color: #721c24; border-radius: 4px;">
+                            <span th:text="${param.error}">Thông báo lỗi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="error-message" th:unless="${trek != null}" style="text-align: center; padding: 5rem 2rem;">
+            <h2>Không tìm thấy chuyến đi</h2>
+            <p>Chuyến đi bạn tìm kiếm không tồn tại hoặc đã bị xóa.</p>
+            <a href="/upcoming-treks" class="btn" style="display: inline-block; margin-top: 1rem;">Xem các chuyến đi sắp tới</a>
+        </div>
+    </section>
+</body>
+</html> 

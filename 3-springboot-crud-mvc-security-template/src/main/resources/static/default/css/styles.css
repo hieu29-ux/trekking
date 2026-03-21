@@ -1,0 +1,455 @@
+/* Global Styles */
+:root {
+    --primary-color: #8bc34a;
+    --primary-dark: #689f38;
+    --primary-light: #dcedc8;
+    --secondary-color: #212121;
+    --text-color: #212121;
+    --white: #ffffff;
+    --light-gray: #f5f5f5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--white);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--white);
+}
+
+.logo img {
+    height: 50px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    text-transform: uppercase;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: width 0.3s;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.call-now {
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.phone-number {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 2rem;
+    background-image: linear-gradient(to right, rgba(255,255,255,0.9), rgba(255,255,255,0)), url('../images/hills.png');
+    background-size: cover;
+    background-position: center;
+    height: 80vh;
+}
+
+.hero-content {
+    display: flex;
+    align-items: flex-start;
+    width: 60%;
+    margin-bottom: 4rem;
+    position: relative;
+    z-index: 5;
+}
+
+.hero-slogan-container {
+    display: flex;
+    flex-direction: column;
+    margin-right: 2rem;
+    border-right: 2px solid #333;
+    padding-right: 2rem;
+}
+
+.hero-slogan {
+    font-size: 2rem;
+    font-weight: 500;
+    margin-bottom: 0;
+    text-align: right;
+    line-height: 1.2;
+}
+
+.hero-title-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-title {
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1;
+    margin: 0;
+}
+
+.cta-button {
+    margin-top: 2rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background-color: var(--secondary-color);
+    color: var(--white);
+    text-transform: uppercase;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--primary-dark);
+}
+
+.hero-image {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.butterfly {
+    position: absolute;
+    z-index: 10;
+}
+
+.butterfly-1 {
+    top: 20%;
+    left: 60%;
+}
+
+.butterfly-2 {
+    top: 40%;
+    right: 10%;
+}
+
+.butterfly-3 {
+    bottom: 30%;
+    right: 40%;
+}
+
+/* Promo Banner */
+.promo-banner {
+    display: flex;
+    align-items: center;
+    margin: 2rem 0;
+    padding: 0 2rem;
+}
+
+.mountain-icon {
+    margin-right: 1rem;
+    width: 50px;
+}
+
+.promo-text {
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+}
+
+/* Features Section */
+.features {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.feature-item {
+    margin-bottom: 2rem;
+}
+
+.feature-icon {
+    margin-bottom: 1rem;
+}
+
+.feature-icon img {
+    height: 60px;
+}
+
+.feature-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Footer Text */
+.footer-text {
+    padding: 0 2rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Page-specific Social Links */
+.page-social-links {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding: 1rem 2rem;
+}
+
+.page-social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #f5f5f5;
+}
+
+/* Social links in index.html */
+.social-links {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding: 1rem 2rem;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #f5f5f5;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.social-link i {
+    font-size: 1.2rem;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--white);
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.copyright {
+    font-size: 0.9rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-link img {
+    width: 24px;
+    height: 24px;
+}
+
+/* Trek Cards */
+.trek-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.trek-list-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.trek-card {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.trek-card:hover {
+    transform: translateY(-5px);
+}
+
+.trek-image {
+    height: 200px;
+    overflow: hidden;
+}
+
+.trek-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.trek-info {
+    padding: 1.5rem;
+}
+
+.trek-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.trek-location {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary-dark);
+}
+
+.trek-date {
+    margin-bottom: 1rem;
+}
+
+.trek-difficulty {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+    border-radius: 4px;
+    margin-right: 0.5rem;
+}
+
+.trek-price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 1rem 0;
+}
+
+/* Page Header */
+.page-header {
+    text-align: center;
+    padding: 5rem 2rem;
+    background-color: var(--light-gray);
+}
+
+.page-header h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .nav-menu {
+        margin: 1rem 0;
+    }
+    
+    .contact-info {
+        margin-top: 1rem;
+        align-items: flex-start;
+    }
+    
+    .hero-text {
+        max-width: 100%;
+    }
+    
+    .hero-title {
+        font-size: 3rem;
+    }
+    
+    .hero-image {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-menu {
+        flex-direction: column;
+    }
+    
+    .footer {
+        flex-direction: column;
+        gap: 1rem;
+    }
+} 

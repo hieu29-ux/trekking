@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{default/layout}">
+<head>
+    <title>Chuyến đi của tôi - Hiking Club</title>
+    <style>
+        .history-container {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .no-bookings {
+            text-align: center;
+            padding: 3rem;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .no-bookings-message {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .no-bookings-action {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 4px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        .booking-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .booking-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .booking-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .booking-status {
+            padding: 0.75rem;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .status-pending {
+            background-color: #FF9800;
+        }
+        
+        .status-completed {
+            background-color: #4CAF50;
+        }
+        
+        .status-cancelled {
+            background-color: #F44336;
+        }
+        
+        .booking-trek {
+            padding: 1.5rem;
+        }
+        
+        .trek-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .trek-info {
+            margin-bottom: 1rem;
+        }
+        
+        .trek-location, .trek-date, .trek-price {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+        
+        .trek-icon {
+            color: #4CAF50;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .booking-details {
+            padding: 1rem 1.5rem;
+            background-color: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+        
+        .booking-id {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 0.5rem;
+        }
+        
+        .booking-date {
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        .booking-actions {
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .booking-action {
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .action-view {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .action-cancel {
+            background-color: #F44336;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .booking-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section layout:fragment="content">
+        <div class="history-container">
+            <h1 class="page-title">Chuyến đi của tôi</h1>
+            
+            <div th:if="${#lists.isEmpty(bookings)}" class="no-bookings">
+                <p class="no-bookings-message">Bạn chưa đăng ký chuyến đi nào.</p>
+                <a th:href="@{/upcoming-treks}" class="no-bookings-action">Khám phá các chuyến đi</a>
+            </div>
+            
+            <div th:unless="${#lists.isEmpty(bookings)}" class="booking-cards">
+                <div th:each="booking : ${bookings}" class="booking-card">
+                    <div class="booking-status" 
+                         th:classappend="${
+                             booking.paymentStatus == 'PENDING' ? 'status-pending' : 
+                             booking.paymentStatus == 'COMPLETED' ? 'status-completed' : 
+                             'status-cancelled'
+                         }"
+                         th:text="${
+                             booking.paymentStatus == 'PENDING' ? 'Chờ thanh toán' : 
+                             booking.paymentStatus == 'COMPLETED' ? 'Đã thanh toán' : 
+                             'Đã hủy'
+                         }">
+                        Trạng thái
+                    </div>
+                    
+                    <div class="booking-trek">
+                        <div class="trek-name" th:text="${booking.trek.name}">Tên chuyến đi</div>
+                        
+                        <div class="trek-info">
+                            <div class="trek-location">
+                                <i class="fas fa-map-marker-alt trek-icon"></i>
+                                <span th:text="${booking.trek.location}">Địa điểm</span>
+                            </div>
+                            
+                            <div class="trek-date">
+                                <i class="fas fa-calendar-alt trek-icon"></i>
+                                <span th:text="${#temporals.format(booking.trek.date, 'dd/MM/yyyy')}">01/01/2025</span>
+                            </div>
+                            
+                            <div class="trek-price">
+                                <i class="fas fa-tag trek-icon"></i>
+                                <span th:text="${#numbers.formatDecimal(booking.amount, 0, 'COMMA', 0, 'POINT') + ' VND'}">
+                                    1,500,000 VND
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="booking-details">
+                        <div class="booking-id" th:text="${'Mã đặt vé: #' + booking.id}">
+                            Mã đặt vé: #123
+                        </div>
+                        <div class="booking-date" th:text="${'Ngày đặt: ' + #temporals.format(booking.bookingDate, 'dd/MM/yyyy HH:mm')}">
+                            Ngày đặt: 01/01/2025 12:00
+                        </div>
+                    </div>
+                    
+                    <div class="booking-actions">
+                        <a th:if="${booking.paymentStatus == 'PENDING'}" 
+                           th:href="@{/booking/payment/{id}(id=${booking.id})}" 
+                           class="booking-action action-view">
+                            Thanh toán
+                        </a>
+                        
+                        <a th:if="${booking.paymentStatus == 'COMPLETED'}" 
+                           th:href="@{/booking/confirmation/{id}(id=${booking.id})}" 
+                           class="booking-action action-view">
+                            Xem chi tiết
+                        </a>
+                        
+                        <a th:if="${booking.paymentStatus == 'PENDING'}" 
+                           th:href="@{/booking/cancel/{id}(id=${booking.id})}" 
+                           class="booking-action action-cancel"
+                           onclick="return confirm('Bạn có chắc chắn muốn hủy đơn đặt vé này?');">
+                            Hủy đơn
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html> 

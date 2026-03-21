@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{default/layout}">
+<head>
+    <title>Xác nhận đặt vé - Hiking Club</title>
+    <style>
+        .confirmation-container {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+        
+        .confirmation-box {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        
+        .confirmation-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+        }
+        
+        .confirmation-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #4CAF50;
+        }
+        
+        .confirmation-message {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #555;
+        }
+        
+        .booking-details {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: left;
+            border: 1px solid #eee;
+        }
+        
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .booking-id {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        
+        .booking-status {
+            background-color: #4CAF50;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .booking-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .booking-info-item {
+            margin-bottom: 1rem;
+        }
+        
+        .booking-label {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 0.25rem;
+        }
+        
+        .booking-value {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .trek-name {
+            grid-column: 1 / -1;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .booking-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section layout:fragment="content">
+        <div class="confirmation-container">
+            <div class="confirmation-box">
+                <div class="confirmation-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                
+                <h1 class="confirmation-title">Đặt vé thành công!</h1>
+                
+                <p class="confirmation-message" th:if="${param.success}" th:text="${param.success}">
+                    Cảm ơn bạn đã đặt vé. Đơn đặt vé của bạn đã được xác nhận.
+                </p>
+                
+                <p class="confirmation-message" th:unless="${param.success}">
+                    Cảm ơn bạn đã đặt vé. Chúng tôi đã nhận được thanh toán và đơn đặt vé của bạn đã được xác nhận.
+                </p>
+                
+                <div class="booking-details">
+                    <div class="booking-header">
+                        <div class="booking-id" th:text="${'Mã đặt vé: #' + booking.id}">Mã đặt vé: #123</div>
+                        <div class="booking-status">Đã thanh toán</div>
+                    </div>
+                    
+                    <div class="booking-info">
+                        <div class="trek-name" th:text="${trek.name}">Tên chuyến đi</div>
+                        
+                        <div class="booking-info-item">
+                            <div class="booking-label">Địa điểm</div>
+                            <div class="booking-value" th:text="${trek.location}">Địa điểm</div>
+                        </div>
+                        
+                        <div class="booking-info-item">
+                            <div class="booking-label">Ngày khởi hành</div>
+                            <div class="booking-value" th:text="${#temporals.format(trek.date, 'dd/MM/yyyy')}">01/01/2025</div>
+                        </div>
+                        
+                        <div class="booking-info-item">
+                            <div class="booking-label">Thời gian</div>
+                            <div class="booking-value" th:text="${trek.duration + ' ngày'}">3 ngày</div>
+                        </div>
+                        
+                        <div class="booking-info-item">
+                            <div class="booking-label">Số tiền</div>
+                            <div class="booking-value" th:text="${#numbers.formatDecimal(booking.amount, 0, 'COMMA', 0, 'POINT') + ' VND'}">1,500,000 VND</div>
+                        </div>
+                        
+                        <div class="booking-info-item">
+                            <div class="booking-label">Ngày đặt vé</div>
+                            <div class="booking-value" th:text="${#temporals.format(booking.bookingDate, 'dd/MM/yyyy HH:mm')}">01/01/2025 12:00</div>
+                        </div>
+                        
+                        <div class="booking-info-item">
+                            <div class="booking-label">Ngày thanh toán</div>
+                            <div class="booking-value" th:text="${#temporals.format(booking.paymentDate, 'dd/MM/yyyy HH:mm')}">01/01/2025 12:05</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <a th:href="@{/upcoming-treks}" class="btn btn-secondary">Xem chuyến đi khác</a>
+                    <a th:href="@{/booking/history}" class="btn btn-primary">Lịch sử đặt vé</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html> 

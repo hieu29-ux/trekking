@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title layout:title-pattern="$CONTENT_TITLE - $LAYOUT_TITLE">Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/default/css/styles.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .admin-sidebar {
+            width: 250px;
+            background-color: #212121;
+            color: white;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 1rem;
+        }
+        
+        .admin-logo {
+            padding: 1rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .admin-logo img {
+            height: 50px;
+        }
+        
+        .admin-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .admin-menu li {
+            padding: 0.8rem 1.5rem;
+            transition: background-color 0.3s;
+        }
+        
+        .admin-menu li:hover, .admin-menu li.active {
+            background-color: #333;
+        }
+        
+        .admin-menu a {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .admin-menu-header {
+            padding: 0.5rem 1.5rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #aaa;
+            margin-top: 1rem;
+        }
+        
+        .admin-content {
+            margin-left: 250px;
+            padding: 1rem;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: #f5f5f5;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .admin-main {
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-sidebar">
+        <div class="admin-logo">
+            <a href="/admin">
+                <img th:src="@{/default/images/place_your_logo_here_doub.png}" alt="Hiking Club Admin">
+            </a>
+        </div>
+        <ul class="admin-menu">
+            <li><a href="/admin"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            
+            <div class="admin-menu-header">Quản lý chuyến đi</div>
+            <li><a href="/admin/treks"><i class="fas fa-mountain"></i> Danh sách chuyến đi</a></li>
+            <li><a href="/admin/treks/add"><i class="fas fa-plus"></i> Thêm chuyến đi mới</a></li>
+            
+            <div class="admin-menu-header">Quản lý đặt vé</div>
+            <li><a href="/admin/bookings"><i class="fas fa-ticket-alt"></i> Đặt vé</a></li>
+            
+            <div class="admin-menu-header">Quản lý người dùng</div>
+            <li><a href="/admin/users"><i class="fas fa-users"></i> Danh sách người dùng</a></li>
+            <li><a href="/admin/users/add"><i class="fas fa-user-plus"></i> Thêm người dùng mới</a></li>
+            
+            <div class="admin-menu-header">Hệ thống</div>
+            <li><a href="/"><i class="fas fa-home"></i> Xem trang web</a></li>
+            <li><a href="/logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a></li>
+        </ul>
+    </div>
+    
+    <div class="admin-content">
+        <div class="admin-header">
+            <h1 layout:fragment="admin-title">Dashboard</h1>
+            <div class="admin-user" sec:authorize="isAuthenticated()">
+                <span>Xin chào, </span>
+                <strong sec:authentication="name">User</strong>
+            </div>
+        </div>
+        
+        <main class="admin-main">
+            <section layout:fragment="content">
+                <!-- Content will be inserted here -->
+            </section>
+        </main>
+    </div>
+</body>
+</html> 

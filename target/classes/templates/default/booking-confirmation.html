@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{default/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Xác Nhận Đặt Tour</title>
+    <style>
+        .confirmation-header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .confirmation-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+        
+        .booking-details {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .booking-id {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #4CAF50;
+            padding: 0.5rem 1rem;
+            background-color: rgba(76, 175, 80, 0.1);
+            border-radius: 5px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .next-steps {
+            background-color: #f0f8ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+        
+        .next-steps h4 {
+            color: #0066cc;
+            margin-bottom: 1rem;
+        }
+        
+        .next-steps ul {
+            padding-left: 1.5rem;
+        }
+        
+        .next-steps li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .status-pending {
+            background-color: #FFC107;
+            color: #000;
+        }
+        
+        .status-completed {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .status-cancelled {
+            background-color: #F44336;
+            color: white;
+        }
+        
+        .info-box {
+            background-color: #e8f4f8;
+            border-left: 4px solid #4b93d1;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .contact-support {
+            margin-top: 2rem;
+            text-align: center;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div layout:fragment="content">
+        <div class="confirmation-header text-center">
+            <div class="container">
+                <i class="fas fa-check-circle fa-4x mb-3"></i>
+                <h1>Đặt Tour Thành Công!</h1>
+                <p class="lead">Cảm ơn bạn đã đặt tour, xin vui lòng kiểm tra thông tin chi tiết bên dưới.</p>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="confirmation-container">
+                <div class="text-center mb-4">
+                    <span class="booking-id"><i class="fas fa-receipt me-2"></i>Mã đặt tour: <span th:text="${booking.id}">BK-123456</span></span>
+                    
+                    <p>
+                        <span th:class="'status-badge ' + ${booking.paymentStatus == 'PENDING' ? 'status-pending' : (booking.paymentStatus == 'COMPLETED' ? 'status-completed' : 'status-cancelled')}" 
+                              th:text="${booking.paymentStatus == 'PENDING' ? 'Chờ thanh toán' : (booking.paymentStatus == 'COMPLETED' ? 'Đã thanh toán' : 'Đã hủy')}">
+                            Trạng thái
+                        </span>
+                    </p>
+                </div>
+                
+                <h3>Thông tin đặt tour</h3>
+                
+                <div class="booking-details">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <h5 th:text="${booking.trek.name}">Tên tour</h5>
+                            <p><i class="fas fa-map-marker-alt text-success me-2"></i><span th:text="${booking.trek.location}">Địa điểm</span></p>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="text-md-end">
+                                <strong>Khởi hành:</strong> <span th:text="${#temporals.format(booking.trek.startDate, 'dd/MM/yyyy')}">01/01/2023</span><br>
+                                <strong>Kết thúc:</strong> <span th:text="${#temporals.format(booking.trek.endDate, 'dd/MM/yyyy')}">05/01/2023</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-2">
+                        <div class="col-md-4">
+                            <strong>Người đặt:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            <span th:text="${booking.user.fullName}">Nguyễn Văn A</span>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-2">
+                        <div class="col-md-4">
+                            <strong>Email:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            <span th:text="${booking.user.email}">email@example.com</span>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-2">
+                        <div class="col-md-4">
+                            <strong>Điện thoại:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            <span th:text="${booking.user.phoneNumber}">0123456789</span>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-2">
+                        <div class="col-md-4">
+                            <strong>Thời gian đặt:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            <span th:text="${#temporals.format(booking.bookingDate, 'dd/MM/yyyy HH:mm')}">01/01/2023 15:30</span>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-2">
+                        <div class="col-md-4">
+                            <strong>Số người tham gia:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            <span th:text="${booking.numberOfParticipants + ' người'}">2 người</span>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-2" th:if="${booking.notes}">
+                        <div class="col-md-4">
+                            <strong>Ghi chú:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            <span th:text="${booking.notes}">Không có yêu cầu đặc biệt</span>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <strong>Tổng thanh toán:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            <strong class="text-success" th:text="${#numbers.formatDecimal(booking.amount, 0, 'COMMA', 0, 'POINT') + ' VNĐ'}">5,000,000 VNĐ</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Phần hướng dẫn tiếp theo -->
+                <div class="next-steps">
+                    <h4><i class="fas fa-clipboard-list me-2"></i>Các bước tiếp theo</h4>
+                    
+                    <!-- Hiển thị theo trạng thái thanh toán -->
+                    <div th:if="${booking.paymentStatus == 'PENDING'}">
+                        <p>Đơn đặt tour của bạn đã được tạo thành công nhưng vẫn đang chờ thanh toán. Vui lòng thực hiện thanh toán để xác nhận hoàn tất đặt tour.</p>
+                        
+                        <div class="info-box">
+                            <p class="mb-0">Đơn đặt tour sẽ tự động bị hủy nếu không nhận được thanh toán trong vòng 24 giờ.</p>
+                        </div>
+                        
+                        <div class="d-grid gap-2 col-md-8 mx-auto mt-4">
+                            <a th:href="@{/payment/{id}(id=${booking.id})}" class="btn btn-success">Tiến hành thanh toán</a>
+                            <a th:href="@{/bookings}" class="btn btn-outline-secondary">Xem danh sách đặt tour</a>
+                        </div>
+                    </div>
+                    
+                    <div th:if="${booking.paymentStatus == 'COMPLETED'}">
+                        <p>Đơn đặt tour của bạn đã được xác nhận và thanh toán thành công. Chúng tôi đã gửi email xác nhận tới địa chỉ email của bạn.</p>
+                        
+                        <ul>
+                            <li>Kiểm tra email để xem thông tin chi tiết về tour</li>
+                            <li>Chuẩn bị các giấy tờ cần thiết theo yêu cầu</li>
+                            <li>Đến điểm tập trung đúng giờ vào ngày khởi hành</li>
+                        </ul>
+                        
+                        <div class="info-box">
+                            <p class="mb-0">Chúng tôi sẽ liên hệ với bạn 2-3 ngày trước khi tour khởi hành để xác nhận lại thông tin.</p>
+                        </div>
+                        
+                        <div class="d-grid gap-2 col-md-8 mx-auto mt-4">
+                            <a th:href="@{/bookings}" class="btn btn-primary">Xem danh sách đặt tour</a>
+                            <a th:href="@{/treks}" class="btn btn-outline-secondary">Khám phá thêm tour</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-support">
+                    <h5>Bạn cần hỗ trợ?</h5>
+                    <p>Liên hệ với chúng tôi qua email: <strong>support@vietnamtrekking.com</strong> hoặc số điện thoại: <strong>0123 456 789</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

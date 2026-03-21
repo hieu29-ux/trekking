@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1 layout:fragment="admin-title">Dashboard</h1>
+    
+    <section layout:fragment="content">
+        <div class="dashboard-overview" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 3rem;">
+            <div class="dashboard-card" style="background-color: #f5f5f5; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                <h3>Tổng số chuyến đi</h3>
+                <p class="dashboard-number" style="font-size: 2.5rem; font-weight: bold; margin: 1rem 0;" th:text="${treks != null ? treks.size() : '0'}">0</p>
+                <a th:href="@{/admin/treks}" style="color: #8bc34a;">Xem tất cả chuyến đi</a>
+            </div>
+            
+            <div class="dashboard-card" style="background-color: #f5f5f5; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                <h3>Chuyến đi sắp tới</h3>
+                <p class="dashboard-number" style="font-size: 2.5rem; font-weight: bold; margin: 1rem 0;" th:text="${upcomingCount != null ? upcomingCount : '0'}">0</p>
+                <a th:href="@{/admin/treks}" style="color: #8bc34a;">Xem chuyến đi sắp tới</a>
+            </div>
+            
+            <div class="dashboard-card" style="background-color: #f5f5f5; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                <h3>Người dùng hệ thống</h3>
+                <p class="dashboard-number" style="font-size: 2.5rem; font-weight: bold; margin: 1rem 0;" th:text="${userCount != null ? userCount : '0'}">0</p>
+                <a th:href="@{/admin/users}" style="color: #8bc34a;">Quản lý người dùng</a>
+            </div>
+        </div>
+        
+        <div class="dashboard-actions" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 3rem;">
+            <div class="dashboard-card" style="background-color: #f5f5f5; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                <h3>Quản lý chuyến đi</h3>
+                <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 1rem;">
+                    <a th:href="@{/admin/treks}" class="btn" style="width: 100%; text-align: center;">Danh sách chuyến đi</a>
+                    <a th:href="@{/admin/treks/add}" class="btn" style="width: 100%; text-align: center;">Thêm chuyến đi mới</a>
+                </div>
+            </div>
+            
+            <div class="dashboard-card" style="background-color: #f5f5f5; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                <h3>Quản lý người dùng</h3>
+                <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 1rem;">
+                    <a th:href="@{/admin/users}" class="btn" style="width: 100%; text-align: center;">Danh sách người dùng</a>
+                    <a th:href="@{/admin/users/add}" class="btn" style="width: 100%; text-align: center;">Thêm người dùng mới</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="recent-treks">
+            <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2>Chuyến đi gần đây</h2>
+                <a th:href="@{/admin/treks}" style="color: #8bc34a;">Xem tất cả</a>
+            </div>
+            
+            <div th:if="${#lists.isEmpty(treks)}" style="text-align: center; padding: 2rem; background-color: #f5f5f5; border-radius: 8px;">
+                <p>Chưa có chuyến đi nào được thêm. <a th:href="@{/admin/treks/add}" style="color: #8bc34a;">Thêm chuyến đi đầu tiên</a>.</p>
+            </div>
+            
+            <table th:unless="${#lists.isEmpty(treks)}" class="admin-table" style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th style="width: 15%;">Hình ảnh</th>
+                        <th style="width: 20%;">Tên</th>
+                        <th style="width: 20%;">Địa điểm</th>
+                        <th style="width: 15%;">Ngày</th>
+                        <th style="width: 10%;">Độ khó</th>
+                        <th style="width: 10%;">Giá</th>
+                        <th style="width: 10%;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="trek : ${treks}">
+                        <td>
+                            <img th:if="${trek.imageUrl != null}" th:src="@{${trek.imageUrl}}" alt="Trek Image" style="width: 80px; height: 50px; object-fit: cover; border-radius: 4px;">
+                            <img th:unless="${trek.imageUrl != null}" th:src="@{/default/images/hills.png}" alt="Default Trek Image" style="width: 80px; height: 50px; object-fit: cover; border-radius: 4px;">
+                        </td>
+                        <td th:text="${trek.name}">Trek Name</td>
+                        <td th:text="${trek.location}">Location</td>
+                        <td th:text="${#temporals.format(trek.date, 'dd/MM/yyyy')}">Date</td>
+                        <td th:text="${trek.difficulty}">Difficulty</td>
+                        <td th:text="${trek.price + ' $'}">Price</td>
+                        <td>
+                            <a th:href="@{/admin/treks/edit/{id}(id=${trek.id})}" class="action-btn edit-btn">Sửa</a>
+                            <a th:href="@{/admin/treks/delete/{id}(id=${trek.id})}" class="action-btn delete-btn" onclick="return confirm('Bạn có chắc chắn muốn xóa chuyến đi này?')">Xóa</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</body>
+</html> 
